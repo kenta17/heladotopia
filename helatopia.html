@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELATOPIA - Sabor que te conquista | Oruro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#06080f',
+                        midnight: '#0c1324',
+                        deepBlue: '#132242',
+                        royalIce: '#1d4ed8',
+                        iceCyan: '#38bdf8',
+                        frostLight: '#bae6fd',
+                        creamWhite: '#f8fafc',
+                        warmGold: '#fbbf24',
+                        berryPink: '#f472b6',
+                        mintFresh: '#34d399',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Fondo oscuro elegante enriquecido con destellos armoniosos (celeste, coral suave, menta y dorado) */
+        body {
+            background-color: #06080f;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 88% 16%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 82% 78%, rgba(52, 211, 153, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 20% 85%, rgba(251, 191, 36, 0.10) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 114, 182, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones del Helado Grande al costado en Inicio */
+        @keyframes heroFloatTilt {
+            0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
+            25% { transform: translateY(-12px) rotate(1.5deg) scale(1.025); }
+            50% { transform: translateY(-18px) rotate(3deg) scale(1.04); }
+            75% { transform: translateY(-8px) rotate(-1deg) scale(1.015); }
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 0.9; transform: scale(1.08); }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.75); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes cherryWobble {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .hero-icecream-anim {
+            animation: heroFloatTilt 5.5s ease-in-out infinite;
+            transform-origin: center bottom;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+
+        .hero-icecream-anim:hover {
+            filter: drop-shadow(0 25px 45px rgba(56, 189, 248, 0.55));
+        }
+
+        .hero-orbit-ring {
+            animation: orbitSpin 18s linear infinite;
+            transform-origin: 210px 210px;
+        }
+
+        .hero-aura {
+            animation: auraPulse 3.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .sparkle-dot {
+            animation: sparkleTwinkle 2.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .cherry-wobble {
+            animation: cherryWobble 2.8s ease-in-out infinite;
+            transform-origin: 215px 52px;
+        }
+
+        @keyframes burstPop {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
+        }
+
+        .sprinkle-burst {
+            animation: burstPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* Tarjetas en tonos oscuro + detalles coloridos armoniosos */
+        .ice-card {
+            background: linear-gradient(160deg, rgba(16, 28, 54, 0.93), rgba(11, 16, 33, 0.97));
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(186, 230, 253, 0.14);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .ice-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(244, 114, 182, 0.55);
+            box-shadow: 0 18px 34px -10px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(251, 207, 232, 0.22);
+        }
+
+        .btn-ice {
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 52%, #ec4899 100%);
+            color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-ice:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -6px rgba(236, 72, 153, 0.45);
+        }
+
+        .nav-tab-btn {
+            transition: all 0.22s ease;
+        }
+
+        .nav-tab-active {
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #ec4899 100%);
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px -4px rgba(56, 189, 248, 0.5);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFade 0.32s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-select {
+            background-color: #091124;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #f8fafc;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1.25rem;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06080f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notificación flotante -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-midnight border border-iceCyan/60 text-creamWhite px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-iceCyan/20 flex items-center justify-center text-iceCyan">
+                <i class="fa-solid fa-snowflake"></i>
+            </div>
+            <span id="toast-message" class="font-semibold text-sm">Producto agregado al carrito</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ENCABEZADO SUPERIOR Y NAVEGACIÓN                          -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-xl border-b border-iceCyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                <!-- Izquierda: Logo llamativo inventado para HELATOPIA -->
+                <div class="flex items-center gap-3.5 cursor-pointer group" onclick="switchTab('inicio')">
+                    <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-900 via-blue-950 to-pink-950 border-2 border-warmGold/70 shadow-lg flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 80 80" class="w-11 h-11">
+                            <defs>
+                                <linearGradient id="logoConeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fbbf24"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                                <radialGradient id="logoScoopCyan" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#e0f2fe"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </radialGradient>
+                                <radialGradient id="logoScoopPink" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#fce7f3"/>
+                                    <stop offset="100%" stop-color="#ec4899"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="40" cy="40" r="36" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+                            <!-- Cono -->
+                            <polygon points="27,42 53,42 40,74" fill="url(#logoConeGrad)" stroke="#78350f" stroke-width="1.5"/>
+                            <line x1="33" y1="48" x2="46" y2="56" stroke="#92400e" stroke-width="1.3"/>
+                            <line x1="47" y1="48" x2="34" y2="56" stroke="#92400e" stroke-width="1.3"/>
+                            <!-- Bolas -->
+                            <circle cx="31" cy="36" r="11" fill="url(#logoScoopPink)"/>
+                            <circle cx="49" cy="36" r="11" fill="#fde047"/>
+                            <circle cx="40" cy="24" r="12" fill="url(#logoScoopCyan)"/>
+                            <!-- Cereza -->
+                            <circle cx="40" cy="11" r="4" fill="#ef4444"/>
+                            <path d="M40 8 Q44 4 47 6" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-2xl sm:text-3xl tracking-wide bg-gradient-to-r from-iceCyan via-creamWhite to-berryPink bg-clip-text text-transparent">
+                            HELATOPIA
+                        </h1>
+                        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-warmGold">
+                            Sabor que te conquista
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Centro: Pestañas de Navegación -->
+                <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 bg-midnight/95 p-1.5 rounded-2xl border border-iceCyan/25">
+                    <button type="button" onclick="switchTab('inicio')" id="btn-tab-inicio" class="nav-tab-btn nav-tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+                        Inicio
+                    </button>
+                    <button type="button" onclick="switchTab('catalogo')" id="btn-tab-catalogo" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+                        Catálogo y Sabores
+                    </button>
+                    <button type="button" onclick="switchTab('promociones')" id="btn-tab-promociones" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+                        Promociones
+                    </button>
+                    <button type="button" onclick="switchTab('videos')" id="btn-tab-videos" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+                        Videos
+                    </button>
+                    <button type="button" onclick="switchTab('contacto')" id="btn-tab-contacto" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+                        Contacto / WhatsApp
+                    </button>
+                </nav>
+
+                <!-- Derecha: Botones de WhatsApp habilitados (72731444 y 68324273) y Carrito de Compra -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                    <a href="https://wa.me/59172731444?text=%C2%A1Hola%20HELATOPIA%20Oruro!%20%F0%9F%8D%A6%20Mucho%20gusto%2C%20quisiera%20hacer%20un%20pedido."
+                       target="_blank" rel="noopener noreferrer"
+                       title="Pedir al WhatsApp 72731444"
+                       class="inline-flex items-center gap-1.5 bg-midnight hover:bg-deepBlue text-frostLight border border-emerald-400/40 px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                        <span>72731444</span>
+                    </a>
+
+                    <a href="https://wa.me/59168324273?text=%C2%A1Hola%20HELATOPIA%20Oruro!%20%F0%9F%8D%A6%20Mucho%20gusto%2C%20quisiera%20hacer%20un%20pedido."
+                       target="_blank" rel="noopener noreferrer"
+                       title="Pedir al WhatsApp 68324273"
+                       class="inline-flex items-center gap-1.5 bg-midnight hover:bg-deepBlue text-frostLight border border-emerald-400/40 px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                        <span>68324273</span>
+                    </a>
+
+                    <button type="button" onclick="toggleCart(true)" class="relative btn-ice px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito</span>
+                        <span id="cart-badge" class="bg-obsidian text-warmGold text-xs font-extrabold px-2 py-0.5 rounded-full border border-warmGold/40">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CONTENIDO PRINCIPAL                                       -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 1: INICIO (HELADO ANIMADO AL COSTADO)          -->
+        <!-- ===================================================== -->
+        <section id="tab-inicio" class="tab-panel active space-y-12">
+
+            <!-- Hero Principal: Contenido a la izquierda + Helado Grande Animado al costado derecho -->
+            <div class="ice-card rounded-[2.25rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Columna Izquierda: Textos, Presentaciones y Botones -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-sky-500/15 border border-iceCyan/40 text-frostLight px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase">
+                            <i class="fa-solid fa-snowflake text-iceCyan"></i>
+                            <span>Heladería Artesanal en Oruro</span>
+                        </div>
+
+                        <h2 class="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight text-creamWhite">
+                            HELATOPIA <br>
+                            <span class="bg-gradient-to-r from-iceCyan via-sky-300 to-berryPink bg-clip-text text-transparent">
+                                Sabor que te conquista
+                            </span>
+                        </h2>
+
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Disfruta de helados cremosos elaborados con frutas frescas y recetas artesanales. Elige tu combinación favorita en nuestros precios de <strong class="text-iceCyan">3 Bs</strong>, <strong class="text-iceCyan">5 Bs</strong> y <strong class="text-warmGold">60 Bs (1 Kilo)</strong>, o en nuestra línea especial con trozos de fruta a <strong class="text-berryPink">5 Bs</strong> y <strong class="text-berryPink">60 Bs (1 Kilo)</strong>.
+                        </p>
+
+                        <!-- Envases y presentaciones -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <span class="bg-obsidian/90 border border-warmGold/40 text-amber-200 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-cookie-bite text-warmGold"></i> Platito de galleta
+                            </span>
+                            <span class="bg-obsidian/90 border border-iceCyan/30 text-frostLight px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-cone-striped text-iceCyan"></i> Cono
+                            </span>
+                            <span class="bg-obsidian/90 border border-pink-400/35 text-pink-200 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-cup-straw text-berryPink"></i> Vaso (+ cucharita)
+                            </span>
+                            <span class="bg-obsidian/90 border border-emerald-400/35 text-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-box-open text-mintFresh"></i> Otros (1/2 Kg y 1 Kg)
+                            </span>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button type="button" onclick="switchTab('catalogo')" class="btn-ice px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-lg">
+                                <i class="fa-solid fa-ice-cream"></i>
+                                <span>Explorar Catálogo y Combinar</span>
+                            </button>
+                            <button type="button" onclick="switchTab('promociones')" class="bg-obsidian hover:bg-deepBlue text-creamWhite border border-pink-400/45 px-6 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 transition">
+                                <i class="fa-solid fa-tags text-berryPink"></i>
+                                <span>Ver Promociones</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Helado Grande Interactivo con Animación -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                        <div id="hero-icecream-wrapper" onclick="triggerHeroBurst(event)" title="¡Haz clic en el helado para soltar chispas!" class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center select-none">
+                            <svg viewBox="0 0 420 420" class="w-full h-full hero-icecream-anim">
+                                <defs>
+                                    <radialGradient id="heroAuraGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                                        <stop offset="55%" stop-color="#f472b6" stop-opacity="0.22"/>
+                                        <stop offset="100%" stop-color="#06080f" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="heroWaffle" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f59e0b"/>
+                                        <stop offset="50%" stop-color="#d97706"/>
+                                        <stop offset="100%" stop-color="#92400e"/>
+                                    </linearGradient>
+                                    <radialGradient id="scoopBlue" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="50%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </radialGradient>
+                                    <radialGradient id="scoopStrawberry" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#ffe4e6"/>
+                                        <stop offset="55%" stop-color="#fb7185"/>
+                                        <stop offset="100%" stop-color="#e11d48"/>
+                                    </radialGradient>
+                                    <radialGradient id="scoopCream" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="65%" stop-color="#fef3c7"/>
+                                        <stop offset="100%" stop-color="#fcd34d"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Aura pulsante detrás -->
+                                <circle cx="210" cy="210" r="185" fill="url(#heroAuraGrad)" class="hero-aura" />
+
+                                <!-- Aro orbital con estrellas -->
+                                <g class="hero-orbit-ring">
+                                    <circle cx="210" cy="210" r="168" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.45"/>
+                                    <circle cx="210" cy="42" r="5" fill="#fbbf24" class="sparkle-dot"/>
+                                    <circle cx="378" cy="210" r="4.5" fill="#38bdf8" class="sparkle-dot"/>
+                                    <circle cx="210" cy="378" r="5" fill="#fb7185" class="sparkle-dot"/>
+                                    <circle cx="42" cy="210" r="4.5" fill="#34d399" class="sparkle-dot"/>
+                                </g>
+
+                                <!-- Cono de barquillo -->
+                                <g>
+                                    <polygon points="145,222 275,222 210,392" fill="url(#heroWaffle)" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+                                    <line x1="162" y1="242" x2="246" y2="294" stroke="#92400e" stroke-width="2.5" opacity="0.7"/>
+                                    <line x1="178" y1="286" x2="232" y2="322" stroke="#92400e" stroke-width="2.5" opacity="0.7"/>
+                                    <line x1="258" y1="242" x2="174" y2="294" stroke="#92400e" stroke-width="2.5" opacity="0.7"/>
+                                    <line x1="242" y1="286" x2="188" y2="322" stroke="#92400e" stroke-width="2.5" opacity="0.7"/>
+                                </g>
+
+                                <!-- Bola izquierda (Frutilla) -->
+                                <circle cx="165" cy="195" r="54" fill="url(#scoopStrawberry)"/>
+                                <ellipse cx="148" cy="176" rx="14" ry="8" transform="rotate(-25 148 176)" fill="#ffffff" opacity="0.45"/>
+
+                                <!-- Bola derecha (Crema / Plátano) -->
+                                <circle cx="255" cy="195" r="54" fill="url(#scoopCream)"/>
+                                <ellipse cx="238" cy="176" rx="14" ry="8" transform="rotate(-25 238 176)" fill="#ffffff" opacity="0.55"/>
+
+                                <!-- Bola superior (Celeste Helatopia) -->
+                                <circle cx="210" cy="132" r="60" fill="url(#scoopBlue)"/>
+                                <ellipse cx="188" cy="108" rx="16" ry="9" transform="rotate(-25 188 108)" fill="#ffffff" opacity="0.5"/>
+
+                                <!-- Baño de chocolate derretido -->
+                                <path d="M156 122 Q172 95 210 92 Q248 95 264 122 Q262 142 252 136 Q244 130 241 148 Q238 162 230 144 Q223 130 214 154 Q207 170 199 146 Q191 128 182 145 Q174 158 169 138 Q163 128 156 122 Z" fill="#451a03" opacity="0.92"/>
+
+                                <!-- Chispas de colores -->
+                                <rect x="188" y="110" width="9" height="3.5" rx="1.7" transform="rotate(28 188 110)" fill="#fbbf24"/>
+                                <rect x="225" y="106" width="9" height="3.5" rx="1.7" transform="rotate(-35 225 106)" fill="#f472b6"/>
+                                <rect x="206" y="124" width="9" height="3.5" rx="1.7" transform="rotate(14 206 124)" fill="#34d399"/>
+                                <rect x="152" y="198" width="9" height="3.5" rx="1.7" transform="rotate(-20 152 198)" fill="#fef08a"/>
+                                <rect x="260" y="196" width="9" height="3.5" rx="1.7" transform="rotate(32 260 196)" fill="#38bdf8"/>
+
+                                <!-- Cereza animada en la cima -->
+                                <g class="cherry-wobble">
+                                    <path d="M212 72 Q226 42 246 46" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+                                    <circle cx="210" cy="78" r="15" fill="#dc2626"/>
+                                    <circle cx="205" cy="73" r="4" fill="#fca5a5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-semibold text-frostLight/80 bg-midnight/90 border border-iceCyan/30 px-3.5 py-1.5 rounded-full">
+                            <i class="fa-solid fa-wand-magic-sparkles text-warmGold mr-1"></i> Toca el helado para celebrar
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Misión y Visión debajo de Inicio -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="ice-card rounded-[2rem] p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-iceCyan/15 border border-iceCyan/40 flex items-center justify-center text-iceCyan text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-creamWhite">Nuestra Misión</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Ofrecer helados artesanales de alta calidad en Oruro, elaborados con ingredientes seleccionados y frutas naturales, brindando una experiencia refrescante, accesible y llena de sabor que conquiste el paladar de cada cliente en cada visita.
+                    </p>
+                </div>
+
+                <div class="ice-card rounded-[2rem] p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-400/40 flex items-center justify-center text-berryPink text-xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-creamWhite">Nuestra Visión</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Consolidarnos como la heladería artesanal referente y favorita de Oruro, reconocidos por nuestra innovación constante en combinaciones de sabores, atención cálida y compromiso con la excelencia en cada cono, platito de galleta o vaso.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 2: CATÁLOGO Y SABORES                         -->
+        <!-- ===================================================== -->
+        <section id="tab-catalogo" class="tab-panel space-y-10">
+
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-iceCyan font-bold text-xs uppercase tracking-widest">8 Sabores Artesanales + Especialidades</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-creamWhite">Catálogo y Combinaciones de Helados</h2>
+                <p class="text-slate-300 text-sm">
+                    Elige tu helado individual o arma tu combinación personalizada. Los sabores clásicos tienen precios de <strong class="text-iceCyan">3 Bs, 5 Bs y 60 Bs (1 Kilo)</strong>, y los sabores con <strong>Trozos de Fruta</strong> tienen precios directos de <strong class="text-warmGold">5 Bs y 60 Bs (1 Kilo)</strong>.
+                </p>
+            </div>
+
+            <!-- Constructor de Combinaciones de Sabores -->
+            <div class="ice-card rounded-[2rem] p-6 sm:p-8 border-2 border-iceCyan/40 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-iceCyan/20 pb-4">
+                    <div>
+                        <span class="bg-pink-500/20 text-berryPink border border-pink-400/40 text-xs font-extrabold px-3 py-1 rounded-full">
+                            ARMA TU COMBINACIÓN
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl sm:text-3xl text-creamWhite mt-2">
+                            Personalizador de Helado Combinado
+                        </h3>
+                    </div>
+                    <div class="bg-obsidian/90 border border-iceCyan/30 rounded-2xl px-4 py-3 text-xs text-slate-300 space-y-1">
+                        <p><strong class="text-iceCyan">3 Bs (Clásico):</strong> Elige hasta 2 sabores</p>
+                        <p><strong class="text-iceCyan">5 Bs (Clásico o Trozos de Fruta):</strong> Elige hasta 3 sabores</p>
+                        <p><strong class="text-warmGold">60 Bs — 1 Kilo (Clásico o Trozos de Fruta):</strong> Elige hasta 4 sabores</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-frostLight mb-1.5">Tipo de Línea</label>
+                        <select id="combo-line" onchange="onComboConfigChange()" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                            <option value="classic">Clásico (3 Bs, 5 Bs y 60 Bs)</option>
+                            <option value="fruit">Con Trozos de Fruta (5 Bs y 60 Bs)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-frostLight mb-1.5">Tamaño y Precio</label>
+                        <select id="combo-price" onchange="onComboConfigChange()" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                            <!-- Llenado dinámicamente -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-frostLight mb-1.5">Presentación</label>
+                        <select id="combo-presentation" onchange="onComboConfigChange()" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                            <option value="Platito de galleta">Platito de galleta</option>
+                            <option value="Cono">Cono</option>
+                            <option value="Vaso">Vaso</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-frostLight mb-1.5">Topping Extra</label>
+                        <select id="combo-topping" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                            <option value="Sin topping">Sin topping</option>
+                            <option value="Chispas de chocolate">Chispas de chocolate</option>
+                            <option value="Jalea de chocolate">Jalea de chocolate</option>
+                            <option value="Jalea de frutilla">Jalea de frutilla</option>
+                            <option value="Jalea de manjar">Jalea de manjar</option>
+                            <option value="Coco rallado">Coco rallado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Opción de cucharita cuando se elige Vaso en combinación -->
+                <div id="combo-spoon-box" class="hidden bg-obsidian/90 border border-iceCyan/30 rounded-xl px-4 py-3 flex items-center gap-3">
+                    <input type="checkbox" id="combo-spoon" checked class="w-4 h-4 accent-sky-400 rounded">
+                    <label for="combo-spoon" class="text-xs sm:text-sm font-semibold text-frostLight cursor-pointer">
+                        <i class="fa-solid fa-spoon text-iceCyan mr-1"></i> Incluir cucharita para consumir en vaso
+                    </label>
+                </div>
+
+                <!-- Selectores dinámicos de sabores (2, 3 o 4 según precio) -->
+                <div class="space-y-2">
+                    <p id="combo-limit-badge" class="text-xs font-bold text-warmGold">
+                        Puedes combinar hasta 2 sabores con este tamaño:
+                    </p>
+                    <div id="combo-flavors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <!-- Selectores generados por JS -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="addCustomComboToCart()" class="btn-ice px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agregar Helado Combinado al Carrito</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de los 12 Sabores -->
+            <div id="flavors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Tarjetas generadas dinámicamente -->
+            </div>
+
+            <!-- Sección de Especialidades: Paletas, Bolos y Sándwich con sus dibujos -->
+            <div class="pt-6 space-y-6">
+                <div class="text-center space-y-1">
+                    <span class="text-iceCyan font-bold text-xs uppercase tracking-widest">Más Antojos Helados</span>
+                    <h3 class="font-heading font-bold text-2xl sm:text-3xl text-creamWhite">Paletas, Bolos y Sándwich de Helado</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 1. Paletas / Chupetes Artesanales -->
+                    <div class="ice-card rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="h-36 rounded-2xl bg-gradient-to-b from-sky-950/80 to-obsidian border border-iceCyan/25 flex items-center justify-center p-2">
+                                <svg viewBox="0 0 180 130" class="w-36 h-28">
+                                    <!-- Paleta Tricolor -->
+                                    <rect x="44" y="82" width="10" height="36" rx="5" fill="#d97706"/>
+                                    <rect x="30" y="18" width="38" height="22" rx="10" fill="#ef4444"/>
+                                    <rect x="30" y="38" width="38" height="22" fill="#facc15"/>
+                                    <rect x="30" y="58" width="38" height="26" rx="8" fill="#16a34a"/>
+                                    <!-- Paleta Chocolate con cobertura -->
+                                    <rect x="116" y="82" width="10" height="36" rx="5" fill="#b45309"/>
+                                    <rect x="102" y="18" width="38" height="66" rx="16" fill="#451a03"/>
+                                    <path d="M104 34 Q112 46 121 36 Q130 48 138 35" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-xl text-creamWhite">Chupetes / Paletas</h4>
+                                <span class="font-heading font-bold text-2xl text-iceCyan">2 Bs</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Chupetes y paletas cremosas hechas en casa. Incluye nuestra paleta Tricolor (Rojo, Amarillo y Verde).
+                            </p>
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Escoge el sabor de Chupete / Paleta</label>
+                                <select id="paleta-flavor" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <option value="Canela">Canela</option>
+                                    <option value="Chocolate">Chocolate</option>
+                                    <option value="Coco">Coco</option>
+                                    <option value="Tricolor (Rojo, Amarillo y Verde)">Tricolor (Rojo, Amarillo y Verde)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addPaletaToCart()" class="w-full btn-ice py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar Chupete / Paleta (2 Bs)
+                        </button>
+                    </div>
+
+                    <!-- 2. Bolos Refrescantes -->
+                    <div class="ice-card rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="h-36 rounded-2xl bg-gradient-to-b from-sky-950/80 to-obsidian border border-iceCyan/25 flex items-center justify-center p-2">
+                                <svg viewBox="0 0 180 130" class="w-36 h-28">
+                                    <!-- Bolo 1 (Frutilla) -->
+                                    <g transform="rotate(-14 68 65)">
+                                        <rect x="54" y="14" width="26" height="96" rx="12" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
+                                        <rect x="54" y="14" width="26" height="12" rx="4" fill="#e2e8f0" opacity="0.75"/>
+                                    </g>
+                                    <!-- Bolo 2 (Limón / Piña) -->
+                                    <g transform="rotate(14 114 65)">
+                                        <rect x="100" y="14" width="26" height="96" rx="12" fill="#22c55e" stroke="#86efac" stroke-width="2"/>
+                                        <rect x="100" y="14" width="26" height="12" rx="4" fill="#e2e8f0" opacity="0.75"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-xl text-creamWhite">Bolos Artesanales</h4>
+                                <span class="font-heading font-bold text-2xl text-iceCyan">2 Bs</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Refrescantes bolos helados de pura fruta y sabores clásicos para disfrutar en cualquier momento.
+                            </p>
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Escoge el sabor de Bolo</label>
+                                <select id="bolo-flavor" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <option value="Frutilla">Frutilla</option>
+                                    <option value="Coco">Coco</option>
+                                    <option value="Chicle">Chicle</option>
+                                    <option value="Piña">Piña</option>
+                                    <option value="Limón">Limón</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addBoloToCart()" class="w-full btn-ice py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar Bolo (2 Bs)
+                        </button>
+                    </div>
+
+                    <!-- 3. Sándwich de Helado (Sabor Único) -->
+                    <div class="ice-card rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="h-36 rounded-2xl bg-gradient-to-b from-sky-950/80 to-obsidian border border-iceCyan/25 flex items-center justify-center p-2">
+                                <svg viewBox="0 0 180 130" class="w-40 h-28">
+                                    <!-- Galleta superior -->
+                                    <rect x="26" y="28" width="128" height="20" rx="8" fill="#451a03" stroke="#78350f" stroke-width="2"/>
+                                    <circle cx="48" cy="38" r="2.2" fill="#92400e"/>
+                                    <circle cx="74" cy="38" r="2.2" fill="#92400e"/>
+                                    <circle cx="106" cy="38" r="2.2" fill="#92400e"/>
+                                    <circle cx="132" cy="38" r="2.2" fill="#92400e"/>
+                                    <!-- Relleno cremoso de helado -->
+                                    <rect x="30" y="48" width="120" height="32" rx="10" fill="#fef3c7"/>
+                                    <circle cx="62" cy="64" r="3" fill="#f43f5e"/>
+                                    <circle cx="94" cy="60" r="3" fill="#38bdf8"/>
+                                    <circle cx="122" cy="66" r="3" fill="#f59e0b"/>
+                                    <!-- Galleta inferior -->
+                                    <rect x="26" y="80" width="128" height="20" rx="8" fill="#451a03" stroke="#78350f" stroke-width="2"/>
+                                    <circle cx="48" cy="90" r="2.2" fill="#92400e"/>
+                                    <circle cx="74" cy="90" r="2.2" fill="#92400e"/>
+                                    <circle cx="106" cy="90" r="2.2" fill="#92400e"/>
+                                    <circle cx="132" cy="90" r="2.2" fill="#92400e"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-xl text-creamWhite">Sándwich de Helado</h4>
+                                <span id="sandwich-price-label" class="font-heading font-bold text-2xl text-iceCyan">5 Bs</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Dos galletas suaves de chocolate rellenas con nuestro cremoso helado artesanal sabor único de la casa.
+                            </p>
+                            <div>
+                                <label class="block text-[11px] font-bold text-frostLight mb-1">Presentación / Tipo</label>
+                                <select id="sandwich-type" onchange="updateSandwichPrice()" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <option value="5">Clásico Sabor Único (5 Bs)</option>
+                                    <option value="6">Especial Sabor Único con Trozos (6 Bs)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addSandwichToCart()" class="w-full btn-ice py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar Sándwich
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 3: PROMOCIONES INTERACTIVAS                   -->
+        <!-- ===================================================== -->
+        <section id="tab-promociones" class="tab-panel space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="bg-pink-500/15 text-pink-300 border border-pink-400/40 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full inline-block">
+                    Ofertas Especiales de Temporada
+                </span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-creamWhite">Promociones Helatopia</h2>
+                <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/40 text-amber-200 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-calendar-star text-warmGold"></i>
+                    <span>Aviso: Nuestras promociones están habilitadas únicamente para <strong>fechas festivas en Oruro</strong> (Carnaval, Aniversario de Oruro, Día del Niño, Navidad y feriados especiales).</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Promoción 1: Dúo Dulce a 8 Bs -->
+                <div class="ice-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5 border border-pink-400/35">
+                    <div class="space-y-4">
+                        <!-- Ilustración festiva Promoción 1 -->
+                        <div class="h-44 rounded-2xl border border-pink-400/30 overflow-hidden relative bg-gradient-to-br from-sky-950 via-indigo-950 to-pink-950">
+                            <svg viewBox="0 0 400 170" class="w-full h-full">
+                                <circle cx="95" cy="85" r="65" fill="#38bdf8" opacity="0.16" />
+                                <circle cx="305" cy="85" r="65" fill="#f472b6" opacity="0.18" />
+                                <!-- Serpentinas festivas -->
+                                <path d="M40 30 Q60 15 80 30 T120 30" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+                                <path d="M280 28 Q300 14 320 28 T360 28" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+                                <circle cx="65" cy="135" r="4" fill="#f472b6" />
+                                <circle cx="335" cy="132" r="4.5" fill="#38bdf8" />
+                                <!-- Helado 1 -->
+                                <polygon points="135,88 181,88 158,154" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+                                <circle cx="158" cy="70" r="24" fill="#f472b6" />
+                                <circle cx="158" cy="44" r="5.5" fill="#ef4444" />
+                                <!-- Helado 2 -->
+                                <polygon points="219,88 265,88 242,154" fill="#d97706" stroke="#78350f" stroke-width="2" />
+                                <circle cx="242" cy="70" r="24" fill="#38bdf8" />
+                                <circle cx="242" cy="44" r="5.5" fill="#fbbf24" />
+                                <!-- Centro -->
+                                <circle cx="200" cy="64" r="14" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2" />
+                                <text x="200" y="69" text-anchor="middle" fill="#fbbf24" font-family="Fredoka, sans-serif" font-weight="bold" font-size="13">2x</text>
+                            </svg>
+                            <span class="absolute top-3 left-3 bg-pink-500/90 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                                PROMOCIÓN 1 • FECHAS FESTIVAS ORURO
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-heading font-bold text-2xl text-creamWhite">Dúo de Helados a Elección</h3>
+                            <span class="font-heading font-bold text-3xl text-iceCyan shrink-0">8 Bs</span>
+                        </div>
+                        <p class="text-slate-300 text-sm">
+                            Escoge entre los sabores de helados que tenemos en Helatopia para celebrar las fechas festivas de Oruro.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Primer Sabor</label>
+                                <select id="promo1-flavor-1" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Segundo Sabor</label>
+                                <select id="promo1-flavor-2" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1">Presentación</label>
+                            <select id="promo1-presentation" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold">
+                                <option value="Platito de galleta">Platito de galleta</option>
+                                <option value="Cono">Cono</option>
+                                <option value="Vaso">Vaso</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addPromo1ToCart()" class="w-full btn-ice py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agregar Promoción 1 (8 Bs)</span>
+                    </button>
+                </div>
+
+                <!-- Promoción 2: Pack Familiar 1 Kilo a 55 Bs (antes 60 Bs) -->
+                <div class="ice-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5 border-2 border-warmGold/50">
+                    <div class="space-y-4">
+                        <!-- Ilustración festiva Promoción 2 (1 Kilo 3 Sabores) -->
+                        <div class="h-44 rounded-2xl border border-warmGold/35 overflow-hidden relative bg-gradient-to-br from-slate-900 via-blue-950 to-amber-950">
+                            <svg viewBox="0 0 400 170" class="w-full h-full">
+                                <circle cx="200" cy="85" r="76" fill="#fbbf24" opacity="0.14" />
+                                <!-- Envase familiar 1 Kg -->
+                                <path d="M126 84 H274 L258 148 Q255 154 248 154 H152 Q145 154 142 148 Z" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2.5" />
+                                <rect x="120" y="76" width="160" height="12" rx="6" fill="#38bdf8" />
+                                <text x="200" y="122" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="bold" font-size="18">1 KILO FESTIVO</text>
+                                <text x="200" y="140" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-weight="bold" font-size="11">3 SABORES A ELECCIÓN</text>
+                                <!-- 3 bolas sobresaliendo -->
+                                <circle cx="156" cy="60" r="24" fill="#f472b6" />
+                                <circle cx="244" cy="60" r="24" fill="#34d399" />
+                                <circle cx="200" cy="52" r="28" fill="#fde047" />
+                                <circle cx="200" cy="22" r="6" fill="#ef4444" />
+                                <!-- Estrellitas -->
+                                <circle cx="84" cy="48" r="4" fill="#fbbf24" />
+                                <circle cx="318" cy="46" r="4" fill="#f472b6" />
+                            </svg>
+                            <span class="absolute top-3 left-3 bg-amber-500 text-obsidian text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                                PROMOCIÓN 2 • 1 KILO FESTIVO ORURO
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-heading font-bold text-2xl text-creamWhite">Pack Familiar 1 Kg (3 Sabores)</h3>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs text-slate-400 line-through block font-semibold">Antes: 60 Bs</span>
+                                <span class="font-heading font-bold text-3xl text-warmGold">55 Bs</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm">
+                            Elige los <strong>3 sabores</strong> que deseas en tu pack de 1 kilo con rebaja especial de <strong>60 Bs a 55 Bs</strong> (válido en fechas festivas de Oruro).
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Sabor 1</label>
+                                <select id="promo2-flavor-1" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Sabor 2</label>
+                                <select id="promo2-flavor-2" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-frostLight mb-1">Sabor 3</label>
+                                <select id="promo2-flavor-3" class="custom-select w-full rounded-xl px-3 py-2.5 text-sm font-semibold"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addPromo2ToCart()" class="w-full btn-ice py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Agregar Promoción 2 (55 Bs • Antes 60 Bs)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 4: VIDEOS                                     -->
+        <!-- ===================================================== -->
+        <section id="tab-videos" class="tab-panel space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-iceCyan font-bold text-xs uppercase tracking-widest">Galería Audiovisual</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-creamWhite">Videos de Helatopia</h2>
+                <p class="text-slate-300 text-sm">
+                    Disfruta de nuestros videos sobre helados artesanales, preparación y sabores irresistibles.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="ice-card rounded-[2rem] p-4 space-y-3">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/uLJ0VY2SCH0" title="Video de Helados Artesanales 1" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-creamWhite px-1">Delicias Heladas Artesanales</h3>
+                </div>
+
+                <div class="ice-card rounded-[2rem] p-4 space-y-3">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/hNwUyO3kGxY" title="Video de Helados Artesanales 2" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-creamWhite px-1">Preparación y Cremosos Sabores</h3>
+                </div>
+
+                <div class="ice-card rounded-[2rem] p-4 space-y-3">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/3O47TrzUSRM" title="Video de Helados Artesanales 3" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-creamWhite px-1">Inspiración Dulce Helatopia</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 5: CONTACTO / WHATSAPP (72731444)             -->
+        <!-- ===================================================== -->
+        <section id="tab-contacto" class="tab-panel space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-iceCyan font-bold text-xs uppercase tracking-widest">Atención Directa, Croquis y Pagos</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-creamWhite">Contacto, Pago por QR y Ubicación en Oruro</h2>
+                <p class="text-slate-300 text-sm">
+                    Comunícate con <strong>Helatopia</strong> en Oruro al <strong>72731444</strong> o al número de referencia <strong>68324273</strong>, ubica nuestro emprendimiento en el croquis y paga por QR o en efectivo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="ice-card rounded-[2rem] p-6 text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-creamWhite">WhatsApp para Pedidos</h3>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <a href="https://wa.me/59172731444?text=%C2%A1Hola%20HELATOPIA%20Oruro!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-extrabold text-sm px-3 py-1 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp mr-1"></i>72731444
+                        </a>
+                        <a href="https://wa.me/59168324273?text=%C2%A1Hola%20HELATOPIA%20Oruro!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-extrabold text-sm px-3 py-1 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp mr-1"></i>68324273
+                        </a>
+                    </div>
+                    <p class="text-slate-300 text-xs">Ambos números habilitados para pedidos y consultas en Oruro</p>
+                </div>
+
+                <div class="ice-card rounded-[2rem] p-6 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-2xl bg-iceCyan/15 text-iceCyan flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-creamWhite">Ubicación</h3>
+                    <p class="text-slate-200 font-semibold text-sm">C. Tomás Frías y C. Lizárraga</p>
+                    <p class="text-slate-300 text-xs">Oruro — Sabor que te conquista</p>
+                </div>
+
+                <div class="ice-card rounded-[2rem] p-6 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-creamWhite">Horario de Atención</h3>
+                    <p class="text-slate-200 font-semibold text-sm">Lunes a Domingo</p>
+                    <p class="text-slate-300 text-xs">10:00 a 21:30</p>
+                </div>
+            </div>
+
+            <!-- Croquis / Mapa de Ubicación del Emprendimiento en Oruro -->
+            <div class="ice-card rounded-[2rem] p-6 sm:p-8 space-y-4 border border-iceCyan/35">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="bg-iceCyan/15 text-iceCyan border border-iceCyan/40 text-xs font-extrabold px-3 py-1 rounded-full">
+                            CROQUIS DE UBICACIÓN • NUESTRO EMPRENDIMIENTO
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-creamWhite mt-2">C. Tomás Frías y C. Lizárraga — Oruro</h3>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Calle+Tomas+Frias+y+Calle+Lizarraga+Oruro+Bolivia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-deepBlue text-iceCyan border border-iceCyan/40 px-4 py-2 rounded-xl text-xs font-bold transition self-start">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        <span>Abrir en Google Maps</span>
+                    </a>
+                </div>
+                <div class="rounded-2xl overflow-hidden border-2 border-iceCyan/35 bg-sky-100 max-w-4xl mx-auto shadow-2xl">
+                    <img
+                        id="croquis-helatopia-img"
+                        src="image_ad6b13.jpg"
+                        alt="Croquis de Ubicación HELATOPIA - C. Tomás Frías y C. Lizárraga, Oruro"
+                        onerror="renderCroquisFallback(this)"
+                        class="w-full h-auto block"
+                    >
+                </div>
+                <p class="text-xs text-slate-300 flex items-center gap-2">
+                    <i class="fa-solid fa-map-pin text-pink-400"></i>
+                    <span>Referencia: Entre C. Tomás Frías, C. Lizárraga, Calle Oscar Peralta Soruco y Claudina Thevenet (cerca de Primaria JN 1 y 2 y Fricaseria Noelia).</span>
+                </p>
+            </div>
+
+            <!-- Bloque de Pago por QR + Datos del Cliente y Ubicación de Envío -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tarjeta QR de Pago -->
+                <div class="ice-card rounded-[2rem] p-6 sm:p-8 flex flex-col items-center text-center space-y-4">
+                    <span class="bg-iceCyan/15 text-iceCyan border border-iceCyan/40 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                        PAGOS: QR • EFECTIVO
+                    </span>
+                    <h3 class="font-heading font-bold text-2xl text-creamWhite">Paga por QR o en Efectivo</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-md">
+                        Escanea este código QR desde tu aplicación bancaria o billetera móvil y envíanos el comprobante a cualquiera de nuestros números: <strong>72731444</strong> o <strong>68324273</strong>. También aceptamos pagos en <strong>Efectivo</strong>.
+                    </p>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-2xl border-4 border-iceCyan/50 max-w-xs w-full">
+                        <img
+                            id="payment-qr-img"
+                            src="WhatsApp Image 2026-11-28 at 5.09.41 PM.jpeg"
+                            alt="QR de Pago Helatopia"
+                            onerror="renderQrFallback(this)"
+                            class="w-full h-auto rounded-2xl mx-auto block"
+                        >
+                    </div>
+
+                    <div class="bg-obsidian/90 border border-iceCyan/30 rounded-2xl px-4 py-3 w-full max-w-xs space-y-1.5">
+                        <p class="text-xs text-slate-400">Válido hasta: <strong class="text-slate-200">28 de noviembre de 2028</strong></p>
+                        <p class="text-xs text-slate-400">CTA: <strong class="text-iceCyan text-sm">3248350-000-001</strong></p>
+                        <button type="button" onclick="copyAccountNumber()" class="mt-2 w-full bg-deepBlue hover:bg-royalIce text-frostLight border border-iceCyan/40 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar N.º de Cuenta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Datos del Pedido y Ubicación de Envío -->
+                <div class="ice-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <span class="bg-warmGold/20 text-warmGold border border-warmGold/40 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                            DATOS Y DELIVERY EN ORURO
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-creamWhite">Nombre y Ubicación de tu Envío</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm">
+                            Completa a nombre de quién sale el pedido y dónde entregaremos tus helados.
+                        </p>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1">A nombre de (Titular del depósito / pago)</label>
+                            <p class="text-[11px] text-amber-300/95 mb-1.5 leading-snug">
+                                * Debe ser el <strong>mismo nombre</strong> con el que se deposite el dinero por <strong>QR o Efectivo</strong>.
+                            </p>
+                            <input
+                                id="contact-customer-name"
+                                type="text"
+                                oninput="syncDeliveryFields('contact')"
+                                placeholder="Nombre completo del titular que realiza el pago..."
+                                class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1.5">Modalidad de Entrega</label>
+                            <select id="contact-delivery-type" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Envío a domicilio">Envío a domicilio (Delivery en Oruro)</option>
+                                <option value="Recoger en tienda">Recoger personalmente en tienda (C. Tomás Frías y Lizárraga)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1.5">Dirección, Zona y Referencia</label>
+                            <textarea
+                                id="contact-delivery-address"
+                                oninput="syncDeliveryFields('contact')"
+                                rows="2"
+                                placeholder="Ej.: Av. 6 de Octubre esq. Bolívar, zona Central, puerta color café..."
+                                class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm"
+                            ></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1.5">Método de Pago</label>
+                            <select id="contact-payment-method" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Pago por QR (Ya escaneado)">Pago por QR (Ya escaneado)</option>
+                                <option value="Solicitar código QR por WhatsApp">Pago por QR — Solicitar código QR por WhatsApp</option>
+                                <option value="Efectivo">Efectivo</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-frostLight mb-1.5">Número de WhatsApp de destino</label>
+                            <select id="contact-whatsapp-number" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="59172731444">72731444 (Línea Principal)</option>
+                                <option value="59168324273">68324273 (Línea Alternativa Habilitada)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="fillGeoLocation()" class="w-full bg-obsidian hover:bg-deepBlue text-iceCyan border border-iceCyan/40 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                            <span>Usar mi Ubicación Actual (GPS)</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        <button type="button" onclick="sendDirectWhatsAppWithLocation('59172731444')" class="btn-ice px-4 py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Enviar al 72731444</span>
+                        </button>
+                        <button type="button" onclick="sendDirectWhatsAppWithLocation('59168324273')" class="bg-midnight hover:bg-deepBlue text-creamWhite border border-emerald-400/50 px-4 py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <span>Enviar al 68324273</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PANEL LATERAL DEL CARRITO DE COMPRA                       -->
+    <!-- ========================================================= -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-midnight border-l border-iceCyan/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+        <div class="p-5 border-b border-iceCyan/20 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-iceCyan text-xl"></i>
+                <h3 class="font-heading font-bold text-xl text-creamWhite">Carrito de Compra</h3>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-obsidian text-slate-300 hover:text-creamWhite flex items-center justify-center border border-iceCyan/20">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-3">
+            <!-- Productos del carrito -->
+        </div>
+
+        <div class="p-5 border-t border-iceCyan/20 bg-obsidian/90 space-y-3">
+            <!-- Datos del Cliente, Ubicación de Envío y Pago/Solicitud de QR dentro del Carrito -->
+            <div class="space-y-2.5 bg-midnight/90 border border-iceCyan/25 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-iceCyan flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>Datos de Entrega y Pago</span>
+                    </span>
+                    <button type="button" onclick="fillGeoLocation()" class="text-[11px] font-bold text-frostLight hover:text-iceCyan underline">
+                        Detectar GPS
+                    </button>
+                </div>
+
+                <div>
+                    <input
+                        id="cart-customer-name"
+                        type="text"
+                        oninput="syncDeliveryFields('cart')"
+                        placeholder="Nombre del titular que deposita (QR o Efectivo)"
+                        class="custom-select w-full rounded-xl px-3 py-2 text-xs"
+                    >
+                    <p class="text-[10px] text-amber-300 mt-1 px-1">
+                        * Ingresa el nombre exacto con el que se depositará el pago (QR o Efectivo).
+                    </p>
+                </div>
+
+                <select id="cart-delivery-type" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                    <option value="Envío a domicilio">Envío a domicilio (Delivery en Oruro)</option>
+                    <option value="Recoger en tienda">Recoger personalmente en tienda (C. Tomás Frías y Lizárraga)</option>
+                </select>
+
+                <input
+                    id="cart-delivery-address"
+                    type="text"
+                    oninput="syncDeliveryFields('cart')"
+                    placeholder="Ubicación / dirección / zona de envío..."
+                    class="custom-select w-full rounded-xl px-3 py-2 text-xs"
+                >
+
+                <select id="cart-payment-method" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                    <option value="Pago por QR (Ya escaneado)">Pago por QR (Ya escaneado)</option>
+                    <option value="Solicitar código QR por WhatsApp">Pago por QR — Solicitar código QR por WhatsApp</option>
+                    <option value="Efectivo">Efectivo</option>
+                </select>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-frostLight mb-1">Enviar pedido al WhatsApp:</label>
+                    <select id="cart-whatsapp-number" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="59172731444">72731444 (Línea 1)</option>
+                        <option value="59168324273">68324273 (Línea 2)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <span class="text-slate-300 font-semibold text-sm">Total a pagar:</span>
+                <span id="cart-total-price" class="font-heading font-bold text-2xl text-iceCyan">0 Bs</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="sendOrderToWhatsApp('59172731444')" class="w-full btn-ice py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pedir al 72731444</span>
+                </button>
+                <button type="button" onclick="sendOrderToWhatsApp('59168324273')" class="w-full bg-midnight hover:bg-deepBlue text-creamWhite border border-emerald-400/50 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                    <span>Pedir al 68324273</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- PIE DE PÁGINA                                             -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-iceCyan/20 bg-obsidian/95 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-iceCyan to-berryPink"></span>
+                <strong class="text-creamWhite font-heading text-sm">HELATOPIA</strong>
+                <span>— Sabor que te conquista • Oruro, Bolivia</span>
+            </div>
+            <p>Pedidos al WhatsApp: <a href="https://wa.me/59172731444" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline">72731444</a> • <a href="https://wa.me/59168324273" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline">68324273</a></p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA JAVASCRIPT                                         -->
+    <!-- ========================================================= -->
+    <script>
+        const flavors = [
+            { id: 'durazno', name: 'Durazno', desc: 'Suave y aromático sabor a duraznos frescos.', hasFruitOption: true, scoopColor: '#fdba74', scoopShade: '#ea580c', accentType: 'peach' },
+            { id: 'oreo', name: 'Oreo', desc: 'Crema dulce con abundantes trocitos de galleta Oreo.', hasFruitOption: false, scoopColor: '#f1f5f9', scoopShade: '#cbd5e1', accentType: 'oreo' },
+            { id: 'chicle-azul', name: 'Chicle Azul (Blue)', desc: 'Divertido y dulce sabor a chicle azul cremoso.', hasFruitOption: false, scoopColor: '#38bdf8', scoopShade: '#0284c7', accentType: 'bubblegum' },
+            { id: 'frutilla', name: 'Frutilla', desc: 'Clásico helado de frutilla fresca con aroma natural.', hasFruitOption: true, scoopColor: '#f43f5e', scoopShade: '#be123c', accentType: 'strawberry' },
+            { id: 'dulce-de-leche', name: 'Dulce de Leche', desc: 'Dulce de leche artesanal cremoso e irresistible.', hasFruitOption: false, scoopColor: '#d97706', scoopShade: '#92400e', accentType: 'caramel' },
+            { id: 'chocolate', name: 'Chocolate', desc: 'Intenso cacao seleccionado para amantes del chocolate.', hasFruitOption: false, scoopColor: '#5c2d16', scoopShade: '#2d1206', accentType: 'chocolate' },
+            { id: 'pasas', name: 'Pasas al Ron', desc: 'Cremoso helado color café con pasas maceradas al ron.', hasFruitOption: false, scoopColor: '#854d27', scoopShade: '#5c3317', accentType: 'raisins' },
+            { id: 'canela', name: 'Canela', desc: 'Tradicional helado artesanal de canela aromática.', hasFruitOption: false, scoopColor: '#dc2626', scoopShade: '#991b1b', accentType: 'cinnamon' }
+        ];
+
+        const classicPrices = [
+            { value: 3, label: '3 Bs (Clásico)' },
+            { value: 5, label: '5 Bs (Clásico)' },
+            { value: 60, label: '60 Bs (1 Kilo)' }
+        ];
+
+        const fruitPrices = [
+            { value: 5, label: '5 Bs (Con Trozos)' },
+            { value: 60, label: '60 Bs (1 Kilo Trozos)' }
+        ];
+
+        let cart = [];
+
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('nav-tab-active'));
+
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            const targetBtn = document.getElementById(`btn-tab-${tabId}`);
+            if (targetPanel) targetPanel.classList.add('active');
+            if (targetBtn) targetBtn.classList.add('nav-tab-active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.triggerHeroBurst = function(event) {
+            const wrapper = document.getElementById('hero-icecream-wrapper');
+            if (!wrapper) return;
+
+            const rect = wrapper.getBoundingClientRect();
+            const originX = event && event.clientX ? event.clientX - rect.left : rect.width / 2;
+            const originY = event && event.clientY ? event.clientY - rect.top : rect.height / 2;
+
+            const colors = ['#38bdf8', '#f472b6', '#fbbf24', '#34d399', '#e0f2fe', '#fb7185'];
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('span');
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.3);
+                const distance = 65 + Math.random() * 75;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                dot.className = 'sprinkle-burst absolute rounded-full';
+                dot.style.left = `${originX}px`;
+                dot.style.top = `${originY}px`;
+                dot.style.width = `${6 + Math.random() * 5}px`;
+                dot.style.height = `${6 + Math.random() * 5}px`;
+                dot.style.backgroundColor = colors[i % colors.length];
+                dot.style.setProperty('--tx', `${tx}px`);
+                dot.style.setProperty('--ty', `${ty}px`);
+
+                wrapper.appendChild(dot);
+                setTimeout(() => dot.remove(), 860);
+            }
+            showToast('¡HELATOPIA: Sabor que te conquista!');
+        };
+
+        window.syncDeliveryFields = function(source) {
+            const fields = ['customer-name', 'delivery-type', 'delivery-address', 'payment-method', 'whatsapp-number'];
+            const target = source === 'contact' ? 'cart' : 'contact';
+            fields.forEach(field => {
+                const srcEl = document.getElementById(`${source}-${field}`);
+                const dstEl = document.getElementById(`${target}-${field}`);
+                if (srcEl && dstEl) {
+                    dstEl.value = srcEl.value;
+                }
+            });
+        }
+
+        function buildFlavorArt(f) {
+            let extraDetail = '';
+            if (f.accentType === 'peach') {
+                extraDetail = `<path d="M108 42 Q122 38 124 54 Q110 58 108 42 Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>`;
+            } else if (f.accentType === 'bubblegum') {
+                extraDetail = `<circle cx="114" cy="44" r="9" fill="#f472b6" opacity="0.88"/><circle cx="111" cy="41" r="2.5" fill="#ffffff" opacity="0.7"/><circle cx="74" cy="52" r="4" fill="#bae6fd" opacity="0.8"/>`;
+            } else if (f.accentType === 'caramel') {
+                extraDetail = `<path d="M66 44 Q82 58 94 45 Q106 58 114 44" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>`;
+            } else if (f.accentType === 'chocolate') {
+                extraDetail = `<rect x="104" y="34" width="12" height="12" rx="2" transform="rotate(18 104 34)" fill="#290f04"/>`;
+            } else if (f.accentType === 'oreo') {
+                extraDetail = `<circle cx="75" cy="46" r="4" fill="#1e293b"/><circle cx="102" cy="42" r="4.5" fill="#1e293b"/><circle cx="88" cy="58" r="3.5" fill="#1e293b"/><circle cx="114" cy="48" r="8" fill="#0f172a" stroke="#f8fafc" stroke-width="1.5"/>`;
+            } else if (f.accentType === 'raisins') {
+                extraDetail = `<ellipse cx="75" cy="48" rx="4" ry="3" fill="#2e1065"/><ellipse cx="98" cy="40" rx="4.5" ry="3" fill="#1e1b4b"/><ellipse cx="108" cy="56" rx="4" ry="3" fill="#2e1065"/>`;
+            } else if (f.accentType === 'strawberry') {
+                extraDetail = `<path d="M112 36 Q122 36 118 48 Q110 54 106 46 Q104 36 112 36 Z" fill="#e11d48"/><path d="M108 35 L112 39 L116 35" fill="none" stroke="#22c55e" stroke-width="2"/>`;
+            } else if (f.accentType === 'cinnamon') {
+                extraDetail = `<rect x="106" y="32" width="5" height="22" rx="2.5" transform="rotate(25 106 32)" fill="#78350f"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 180 125" class="w-36 h-28 mx-auto">
+                    <defs>
+                        <radialGradient id="grad-${f.id}" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+                            <stop offset="55%" stop-color="${f.scoopColor}"/>
+                            <stop offset="100%" stop-color="${f.scoopShade}"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="90" cy="116" rx="34" ry="5" fill="#38bdf8" opacity="0.22"/>
+                    <polygon points="67,66 113,66 90,115" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                    <line x1="75" y1="74" x2="103" y2="90" stroke="#92400e" stroke-width="1.5" opacity="0.7"/>
+                    <line x1="105" y1="74" x2="77" y2="90" stroke="#92400e" stroke-width="1.5" opacity="0.7"/>
+                    <circle cx="90" cy="48" r="28" fill="url(#grad-${f.id})"/>
+                    ${extraDetail}
+                </svg>
+            `;
+        }
+
+        function renderFlavors() {
+            const grid = document.getElementById('flavors-grid');
+            if (!grid) return;
+
+            grid.innerHTML = flavors.map(f => {
+                const versionSelector = f.hasFruitOption
+                    ? `<div>
+                        <label class="block text-[11px] font-bold text-warmGold mb-1">Versión del Sabor</label>
+                        <select id="version-${f.id}" onchange="updateCardPricing('${f.id}')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="classic">Clásico (3 Bs, 5 Bs y 60 Bs)</option>
+                            <option value="fruit">Especial con Trozos de Fruta (5 Bs y 60 Bs)</option>
+                        </select>
+                       </div>`
+                    : `<input type="hidden" id="version-${f.id}" value="classic">`;
+
+                const priceOptions = classicPrices.map(p => `<option value="${p.value}">${p.label}</option>`).join('');
+
+                return `
+                    <div class="ice-card rounded-[2rem] p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="h-32 rounded-2xl bg-gradient-to-b from-sky-950/75 to-obsidian border border-iceCyan/25 flex items-center justify-center relative">
+                                ${buildFlavorArt(f)}
+                                ${f.hasFruitOption ? `<span class="absolute top-2.5 right-2.5 bg-warmGold/20 text-warmGold border border-warmGold/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Opción Trozos</span>` : ''}
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-heading font-bold text-xl text-creamWhite">${f.name}</h3>
+                                <span id="badge-price-${f.id}" class="font-heading font-bold text-xl text-iceCyan">3 Bs</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed">${f.desc}</p>
+
+                            <div class="space-y-2.5 pt-1">
+                                ${versionSelector}
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-frostLight mb-1">Tamaño / Precio</label>
+                                        <select id="price-${f.id}" onchange="syncCardBadge('${f.id}')" class="custom-select w-full rounded-xl px-2.5 py-2 text-xs font-semibold">
+                                            ${priceOptions}
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-frostLight mb-1">Presentación</label>
+                                        <select id="pres-${f.id}" onchange="toggleCardSpoon('${f.id}')" class="custom-select w-full rounded-xl px-2.5 py-2 text-xs font-semibold">
+                                            <option value="Platito de galleta">Platito de galleta</option>
+                                            <option value="Cono">Cono</option>
+                                            <option value="Vaso">Vaso</option>
+                                            <option value="Otros">Otros</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="spoon-box-${f.id}" class="hidden bg-obsidian/90 border border-iceCyan/30 rounded-xl px-3 py-2 flex items-center gap-2">
+                                    <input type="checkbox" id="spoon-${f.id}" checked class="w-3.5 h-3.5 accent-sky-400">
+                                    <label for="spoon-${f.id}" class="text-[11px] font-semibold text-frostLight cursor-pointer">
+                                        Incluir cucharita para vaso
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold text-frostLight mb-1">Topping</label>
+                                    <select id="topping-${f.id}" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <option value="Sin topping">Sin topping</option>
+                                        <option value="Chispas de chocolate">Chispas de chocolate</option>
+                                        <option value="Jalea de chocolate">Jalea de chocolate</option>
+                                        <option value="Jalea de frutilla">Jalea de frutilla</option>
+                                        <option value="Jalea de manjar">Jalea de manjar</option>
+                                        <option value="Coco rallado">Coco rallado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="addFlavorToCart('${f.id}')" class="w-full btn-ice py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCardPricing(flavorId) {
+            const version = document.getElementById(`version-${flavorId}`).value;
+            const priceSelect = document.getElementById(`price-${flavorId}`);
+            const list = version === 'fruit' ? fruitPrices : classicPrices;
+            priceSelect.innerHTML = list.map(p => `<option value="${p.value}">${p.label}</option>`).join('');
+            syncCardBadge(flavorId);
+        }
+
+        function syncCardBadge(flavorId) {
+            const priceVal = document.getElementById(`price-${flavorId}`).value;
+            document.getElementById(`badge-price-${flavorId}`).textContent = `${priceVal} Bs`;
+        }
+
+        function toggleCardSpoon(flavorId) {
+            const pres = document.getElementById(`pres-${flavorId}`).value;
+            const box = document.getElementById(`spoon-box-${flavorId}`);
+            if (pres === 'Vaso') {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function populateSelectors() {
+            const allFlavorOptions = flavors.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+            ['promo1-flavor-1', 'promo1-flavor-2', 'promo2-flavor-1', 'promo2-flavor-2', 'promo2-flavor-3'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = allFlavorOptions;
+            });
+
+            if (document.getElementById('promo1-flavor-2')) document.getElementById('promo1-flavor-2').selectedIndex = 1;
+            if (document.getElementById('promo2-flavor-2')) document.getElementById('promo2-flavor-2').selectedIndex = 2;
+            if (document.getElementById('promo2-flavor-3')) document.getElementById('promo2-flavor-3').selectedIndex = 3;
+
+            onComboConfigChange(true);
+        }
+
+        function onComboConfigChange(resetPrices = false) {
+            const lineSelect = document.getElementById('combo-line');
+            const priceSelect = document.getElementById('combo-price');
+            const presSelect = document.getElementById('combo-presentation');
+            const spoonBox = document.getElementById('combo-spoon-box');
+            const grid = document.getElementById('combo-flavors-grid');
+            const limitBadge = document.getElementById('combo-limit-badge');
+
+            if (!lineSelect || !priceSelect || !grid) return;
+
+            const isFruit = lineSelect.value === 'fruit';
+            const list = isFruit ? fruitPrices : classicPrices;
+
+            if (resetPrices || priceSelect.dataset.line !== lineSelect.value) {
+                priceSelect.innerHTML = list.map(p => `<option value="${p.value}">${p.label}</option>`).join('');
+                priceSelect.dataset.line = lineSelect.value;
+            }
+
+            if (presSelect.value === 'Vaso') {
+                spoonBox.classList.remove('hidden');
+            } else {
+                spoonBox.classList.add('hidden');
+            }
+
+            const price = parseInt(priceSelect.value, 10);
+            let maxFlavors = 4;
+            if (price === 3) {
+                maxFlavors = 2;
+            } else if (price === 5) {
+                maxFlavors = 3;
+            } else {
+                maxFlavors = 4;
+            }
+
+            limitBadge.textContent = `Puedes combinar hasta ${maxFlavors} sabores con esta opción (${price} Bs):`;
+
+            const availableFlavors = isFruit ? flavors.filter(f => f.hasFruitOption) : flavors;
+            const optionsHtml = availableFlavors.map(f => `<option value="${f.name}">${f.name}${isFruit ? ' (Trozos)' : ''}</option>`).join('');
+
+            const prevSelections = Array.from(grid.querySelectorAll('select')).map(s => s.value);
+
+            let html = '';
+            for (let i = 0; i < maxFlavors; i++) {
+                html += `
+                    <div>
+                        <label class="block text-[11px] font-bold text-frostLight mb-1">Sabor ${i + 1}</label>
+                        <select id="combo-flavor-${i}" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+
+            for (let i = 0; i < maxFlavors; i++) {
+                const sel = document.getElementById(`combo-flavor-${i}`);
+                if (prevSelections[i] && Array.from(sel.options).some(o => o.value === prevSelections[i])) {
+                    sel.value = prevSelections[i];
+                } else {
+                    sel.selectedIndex = i % availableFlavors.length;
+                }
+            }
+        }
+
+        function addFlavorToCart(flavorId) {
+            const flavor = flavors.find(f => f.id === flavorId);
+            const version = document.getElementById(`version-${flavorId}`).value;
+            const price = parseInt(document.getElementById(`price-${flavorId}`).value, 10);
+            const pres = document.getElementById(`pres-${flavorId}`).value;
+            const topping = document.getElementById(`topping-${flavorId}`).value;
+            const spoon = pres === 'Vaso' ? (document.getElementById(`spoon-${flavorId}`).checked ? ', con cucharita' : ', sin cucharita') : '';
+            const versionText = version === 'fruit' ? 'Especial con Trozos de Fruta' : 'Clásico';
+
+            cart.push({
+                title: `Helado de ${flavor.name}`,
+                details: `${versionText} • ${pres}${spoon} • Topping: ${topping}`,
+                price: price
+            });
+
+            updateCartUI();
+            showToast(`Helado de ${flavor.name} (${price} Bs) agregado`);
+        }
+
+        function addCustomComboToCart() {
+            const isFruit = document.getElementById('combo-line').value === 'fruit';
+            const price = parseInt(document.getElementById('combo-price').value, 10);
+            const pres = document.getElementById('combo-presentation').value;
+            const topping = document.getElementById('combo-topping').value;
+            const spoon = pres === 'Vaso' ? (document.getElementById('combo-spoon').checked ? ', con cucharita' : ', sin cucharita') : '';
+
+            const selectedFlavors = Array.from(document.querySelectorAll('#combo-flavors-grid select')).map(s => s.value);
+            const lineLabel = isFruit ? 'Línea Trozos de Fruta' : 'Línea Clásica';
+
+            cart.push({
+                title: `Helado Combinado (${selectedFlavors.join(' + ')})`,
+                details: `${lineLabel} • ${pres}${spoon} • Topping: ${topping}`,
+                price: price
+            });
+
+            updateCartUI();
+            showToast(`Combinación de ${selectedFlavors.length} sabores agregada (${price} Bs)`);
+        }
+
+        function addPaletaToCart() {
+            const flavor = document.getElementById('paleta-flavor').value;
+            cart.push({
+                title: `Chupete / Paleta Artesanal (${flavor})`,
+                details: 'Chupete / Paleta helada individual',
+                price: 2
+            });
+            updateCartUI();
+            showToast(`Chupete / Paleta de ${flavor} agregado (2 Bs)`);
+        }
+
+        function addBoloToCart() {
+            const flavor = document.getElementById('bolo-flavor').value;
+            cart.push({
+                title: `Bolo Artesanal (${flavor})`,
+                details: 'Bolo helado refrescante',
+                price: 2
+            });
+            updateCartUI();
+            showToast(`Bolo de ${flavor} agregado (2 Bs)`);
+        }
+
+        function updateSandwichPrice() {
+            const val = document.getElementById('sandwich-type').value;
+            document.getElementById('sandwich-price-label').textContent = `${val} Bs`;
+        }
+
+        function addSandwichToCart() {
+            const typeSelect = document.getElementById('sandwich-type');
+            const price = parseInt(typeSelect.value, 10);
+            const typeText = price === 6 ? 'Especial Sabor Único con Trozos' : 'Clásico Sabor Único';
+
+            cart.push({
+                title: `Sándwich de Helado (Sabor Único)`,
+                details: `Galleta de chocolate • ${typeText}`,
+                price: price
+            });
+            updateCartUI();
+            showToast(`Sándwich de Helado (${price} Bs) agregado`);
+        }
+
+        function addPromo1ToCart() {
+            const f1 = document.getElementById('promo1-flavor-1').value;
+            const f2 = document.getElementById('promo1-flavor-2').value;
+            const pres = document.getElementById('promo1-presentation').value;
+
+            cart.push({
+                title: `Promoción 1: Dúo (${f1} + ${f2})`,
+                details: `Fechas Festivas Oruro • Presentación: ${pres}`,
+                price: 8
+            });
+            updateCartUI();
+            showToast('Promoción 1 agregada al carrito (8 Bs)');
+        }
+
+        function addPromo2ToCart() {
+            const f1 = document.getElementById('promo2-flavor-1').value;
+            const f2 = document.getElementById('promo2-flavor-2').value;
+            const f3 = document.getElementById('promo2-flavor-3').value;
+
+            cart.push({
+                title: `Promoción 2: Pack 1 Kilo (${f1}, ${f2} y ${f3})`,
+                details: 'Fechas Festivas Oruro • Rebaja especial (Antes 60 Bs)',
+                price: 55
+            });
+            updateCartUI();
+            showToast('Promoción 2 (1 Kilo a 55 Bs) agregada');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            badge.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3 text-slate-400">
+                        <i class="fa-solid fa-cart-shopping text-4xl text-iceCyan/40"></i>
+                        <p class="font-semibold text-sm">Tu carrito de compra está vacío</p>
+                        <p class="text-xs">Explora el catálogo o promociones para añadir tus helados.</p>
+                    </div>
+                `;
+                totalEl.textContent = '0 Bs';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                return `
+                    <div class="bg-obsidian/90 border border-iceCyan/25 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-sm text-creamWhite">${item.title}</h4>
+                            <p class="text-[11px] text-slate-300">${item.details}</p>
+                            <span class="inline-block font-heading font-bold text-sm text-iceCyan">${item.price} Bs</span>
+                        </div>
+                        <button type="button" onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-rose-400 p-1.5 transition" title="Quitar">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${total} Bs`;
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // Respaldo visual nítido del QR de pago cuando no se encuentra la imagen local en la vista previa
+        function renderQrFallback(imgEl) {
+            imgEl.onerror = null;
+            const c = document.createElement('canvas');
+            c.width = 420;
+            c.height = 510;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 420, 510);
+
+            // Encabezado propio de Helatopia
+            ctx.fillStyle = '#0284c7';
+            ctx.font = 'bold 34px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('HELATOPIA QR', 210, 54);
+
+            // Marco del QR
+            const qrX = 60, qrY = 84, qrSize = 300;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            ctx.fillRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+            ctx.strokeRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+
+            // Matriz determinística estilo QR
+            const cells = 25;
+            const cellSize = qrSize / cells;
+            ctx.fillStyle = '#0f172a';
+
+            function drawFinder(gx, gy) {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(qrX + gx * cellSize, qrY + gy * cellSize, 7 * cellSize, 7 * cellSize);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(qrX + (gx + 1) * cellSize, qrY + (gy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(qrX + (gx + 2) * cellSize, qrY + (gy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+            }
+
+            drawFinder(0, 0);
+            drawFinder(cells - 7, 0);
+            drawFinder(0, cells - 7);
+
+            for (let r = 0; r < cells; r++) {
+                for (let col = 0; col < cells; col++) {
+                    const inTopLeft = r < 8 && col < 8;
+                    const inTopRight = r < 8 && col >= cells - 8;
+                    const inBottomLeft = r >= cells - 8 && col < 8;
+                    const inCenter = r >= 9 && r <= 15 && col >= 9 && col <= 15;
+                    if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+
+                    const seed = (r * 31 + col * 17 + (r ^ col) * 7) % 11;
+                    if (seed < 6) {
+                        ctx.fillStyle = '#0f172a';
+                        ctx.fillRect(qrX + col * cellSize, qrY + r * cellSize, cellSize + 0.4, cellSize + 0.4);
+                    }
+                }
+            }
+
+            // Círculo central con símbolo "$"
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(210, qrY + qrSize / 2, 26, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 34px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('$', 210, qrY + qrSize / 2 + 12);
+
+            // Datos inferiores
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '600 17px Inter, sans-serif';
+            ctx.fillText('Válido hasta: 28 de noviembre de 2028', 210, 442);
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('CTA: 3248350-000-001', 210, 476);
+
+            imgEl.src = c.toDataURL('image/png');
+        }
+
+        // Respaldo fiel y detallado del Croquis de Ubicación (C. Tomás Frías y C. Lizárraga)
+        function renderCroquisFallback(imgEl) {
+            imgEl.onerror = null;
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 760;
+            const ctx = c.getContext('2d');
+
+            // 1. Fondo celeste suave estilo mapa ilustrado
+            const bgGrad = ctx.createLinearGradient(0, 0, 960, 760);
+            bgGrad.addColorStop(0, '#e3eff8');
+            bgGrad.addColorStop(1, '#cde2f2');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 960, 760);
+
+            // 2. Manzanas / bloques urbanos con relieve suave y subdivisiones
+            function drawBlock(x, y, w, h, hasPark = false) {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+                ctx.beginPath();
+                ctx.roundRect(x + 4, y + 5, w, h, 8);
+                ctx.fill();
+
+                ctx.fillStyle = '#9dbbd0';
+                ctx.strokeStyle = '#7ea3bd';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                // Subdivisiones internas de lotes
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x + w * 0.5, y + 6);
+                ctx.lineTo(x + w * 0.5, y + h - 6);
+                ctx.moveTo(x + 6, y + h * 0.5);
+                ctx.lineTo(x + w - 6, y + h * 0.5);
+                ctx.stroke();
+
+                if (hasPark) {
+                    ctx.fillStyle = '#2e6f4c';
+                    ctx.strokeStyle = '#14532d';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(x + w * 0.54, y + h * 0.32, 46, 38, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+            }
+
+            // Fila superior de manzanas
+            drawBlock(28, 132, 165, 138);
+            drawBlock(225, 128, 185, 145);
+            drawBlock(442, 132, 175, 148);
+            drawBlock(645, 142, 140, 145);
+
+            // Fila central de manzanas (donde está HELATOPIA)
+            drawBlock(22, 302, 152, 170);
+            drawBlock(204, 312, 192, 168, true);
+            drawBlock(426, 322, 172, 162);
+            drawBlock(625, 332, 135, 150);
+
+            // Fila inferior de manzanas
+            drawBlock(18, 502, 132, 125);
+            drawBlock(178, 512, 188, 128);
+            drawBlock(396, 522, 175, 125);
+            drawBlock(595, 512, 118, 125);
+
+            // 3. Calles principales azul marino con bordes claros
+            function drawStreet(x1, y1, x2, y2, width = 22) {
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = width + 4;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#124975';
+                ctx.lineWidth = width;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+
+            // Horizontales: C. Tomás Frías y C. Lizárraga
+            drawStreet(165, 286, 785, 362, 22);
+            drawStreet(138, 488, 695, 554, 22);
+
+            // Verticales / Diagonales
+            drawStreet(86, 95, 18, 500, 18);       // Calle Magallanes
+            drawStreet(214, 108, 142, 650, 20);    // Calle Oscar Peralta Soruco
+            drawStreet(428, 112, 368, 655, 20);    // Claudina Thevenet
+            drawStreet(632, 122, 578, 650, 18);    // Calle paralela este
+            drawStreet(805, 365, 565, 735, 24);    // Ruta Nacional 12
+
+            // Nombres de calles sobre las vías
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.textAlign = 'left';
+
+            ctx.save();
+            ctx.translate(258, 294);
+            ctx.rotate(0.12);
+            ctx.fillText('C. Tomás Frías', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(615, 338);
+            ctx.rotate(0.12);
+            ctx.fillText('C. Tomás Frías', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(215, 495);
+            ctx.rotate(0.11);
+            ctx.fillText('C. Lizárraga', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(485, 526);
+            ctx.rotate(0.11);
+            ctx.fillText('C. Lizárraga', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(58, 275);
+            ctx.rotate(-1.42);
+            ctx.fillText('Calle Magallanes', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(182, 375);
+            ctx.rotate(-1.43);
+            ctx.fillText('Calle Oscar Peralta Soruco', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(405, 330);
+            ctx.rotate(-1.44);
+            ctx.fillText('Claudina Thevenet', 0, 0);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(632, 642);
+            ctx.rotate(-0.98);
+            ctx.fillText('Ruta Nacional 12', 0, 0);
+            ctx.restore();
+
+            // 4. Puntos de referencia (Badges con ícono)
+            function drawLandmark(x, y, text, color) {
+                ctx.font = 'bold 12px Inter, sans-serif';
+                const w = ctx.measureText(text).width + 30;
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+                ctx.beginPath();
+                ctx.roundRect(x + 2, y - 14, w, 25, 12);
+                ctx.fill();
+
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.roundRect(x, y - 16, w, 25, 12);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(x + 12, y - 3.5, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillText(text, x + 22, y + 1);
+            }
+
+            drawLandmark(44, 215, "Internacional Junior's", '#d97706');
+            drawLandmark(262, 236, 'Primaria JN 1 y 2', '#15803d');
+            drawLandmark(452, 256, 'Fricaseria Noelia', '#ea580c');
+            drawLandmark(618, 304, 'MULTIMUEBLES', '#7e22ce');
+            drawLandmark(415, 446, 'Tienda de barrio', '#6d28d9');
+
+            // 5. Pin rojo destacado de HELATOPIA sobre el parque/manzana central
+            const pinX = 328, pinY = 368;
+            ctx.fillStyle = 'rgba(0,0,0,0.28)';
+            ctx.beginPath();
+            ctx.ellipse(pinX, pinY + 22, 14, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#dc2626';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(pinX, pinY - 12, 18, Math.PI * 0.85, Math.PI * 0.15, false);
+            ctx.lineTo(pinX, pinY + 20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(pinX, pinY - 12, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 6. Banner superior izquierdo "CROQUIS DE UBICACIÓN"
+            ctx.fillStyle = '#134e3a';
+            ctx.beginPath();
+            ctx.roundRect(22, 18, 435, 62, 18);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 30px Fredoka, Inter, sans-serif';
+            ctx.fillText('CROQUIS DE UBICACIÓN', 44, 58);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 20px Fredoka, Inter, sans-serif';
+            ctx.fillText('Nuestro nuevo emprendimiento', 62, 104);
+
+            // 7. Columna derecha: Emblema HELATOPIA + Cartel Dirección + Fachada ilustrada
+            const rightCenterX = 815;
+
+            // Medallón ornamental HELATOPIA
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(rightCenterX, 108, 66, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cono dentro del medallón
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.moveTo(rightCenterX - 18, 106);
+            ctx.lineTo(rightCenterX + 18, 106);
+            ctx.lineTo(rightCenterX, 152);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.arc(rightCenterX - 10, 96, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(rightCenterX + 10, 96, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(rightCenterX, 82, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#451a03';
+            ctx.font = 'bold 32px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('HELATOPIA', rightCenterX, 206);
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText('Sabor que te conquista', rightCenterX, 226);
+
+            // Cartel dorado de dirección
+            ctx.fillStyle = '#fde68a';
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(700, 244, 232, 68, 18);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(722, 274, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('C. Tomás Frías', 826, 273);
+            ctx.fillText('y C. Lizárraga', 826, 297);
+
+            // Vista circular de la tienda HELATOPIA (esquina inferior derecha)
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(815, 595, 118, 0, Math.PI * 2);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.clip();
+
+            // Fachada ilustrada
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(695, 475, 240, 240);
+            // Letrero de tienda
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(710, 515, 210, 58);
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.arc(735, 540, 26, 0, Math.PI * 2);
+            ctx.arc(895, 548, 28, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px Fredoka, Inter, sans-serif';
+            ctx.fillText('HELATOPIA', 815, 550);
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.fillText('Sabor que te conquista', 815, 565);
+
+            // Vitrinas
+            ctx.fillStyle = '#bae6fd';
+            ctx.fillRect(722, 578, 86, 95);
+            ctx.fillRect(822, 578, 86, 95);
+            // Vereda
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(695, 673, 240, 14);
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(695, 687, 240, 35);
+            ctx.restore();
+
+            // 8. Leyenda inferior izquierda + Rosa de los vientos (N)
+            ctx.textAlign = 'left';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(18, 608, 250, 134, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 17px Inter, sans-serif';
+            ctx.fillText('LEYENDA', 102, 632);
+
+            // Íconos de leyenda
+            ctx.fillStyle = '#fde68a';
+            ctx.strokeStyle = '#92400e';
+            ctx.fillRect(32, 644, 18, 14);
+            ctx.strokeRect(32, 644, 18, 14);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('= Ubicación de HELATOPIA', 58, 656);
+
+            ctx.fillStyle = '#124975';
+            ctx.fillRect(32, 667, 18, 14);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('Calles', 58, 679);
+
+            ctx.fillStyle = '#9dbbd0';
+            ctx.fillRect(32, 690, 18, 14);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('Manzanas / Edificios', 58, 702);
+
+            ctx.fillStyle = '#2e6f4c';
+            ctx.beginPath();
+            ctx.arc(41, 720, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('Parques', 58, 725);
+
+            // Flecha Norte
+            ctx.fillStyle = '#124975';
+            ctx.beginPath();
+            ctx.moveTo(304, 655);
+            ctx.lineTo(318, 702);
+            ctx.lineTo(304, 692);
+            ctx.lineTo(290, 702);
+            ctx.closePath();
+            ctx.fill();
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('N', 297, 726);
+
+            imgEl.src = c.toDataURL('image/png');
+        }
+
+        // Copia el número de cuenta usando execCommand('copy') para compatibilidad en iframe
+        function copyAccountNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '3248350-000-001';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Cuenta 3248350-000-001 copiada');
+            } catch (e) {
+                showToast('Cuenta: 3248350-000-001');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Captura ubicación GPS opcional del usuario para facilitar el delivery
+        function fillGeoLocation() {
+            if (!navigator.geolocation) {
+                showToast('Escribe tu dirección manualmente en el recuadro');
+                return;
+            }
+            showToast('Obteniendo ubicación GPS...');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+                    const cAddr = document.getElementById('contact-delivery-address');
+                    const dAddr = document.getElementById('cart-delivery-address');
+                    const text = `Mi ubicación GPS: ${mapsLink}`;
+                    if (cAddr) cAddr.value = text;
+                    if (dAddr) dAddr.value = text;
+                    showToast('Ubicación GPS añadida al envío');
+                },
+                () => {
+                    showToast('No se pudo obtener el GPS; escribe tu dirección manualmente');
+                },
+                { timeout: 6000 }
+            );
+        }
+
+        function sendDirectWhatsAppWithLocation(targetPhone) {
+            const selectedPhone = targetPhone || document.getElementById('contact-whatsapp-number')?.value || '59172731444';
+            const customerName = document.getElementById('contact-customer-name').value.trim() || 'Cliente';
+            const deliveryType = document.getElementById('contact-delivery-type').value;
+            const address = document.getElementById('contact-delivery-address').value.trim() || 'Por coordinar en Oruro';
+            const payment = document.getElementById('contact-payment-method').value;
+
+            const qrRequestLine = payment === 'Solicitar código QR por WhatsApp'
+                ? '\n• Solicitud especial: Por favor, envíenme el código QR para realizar el pago.'
+                : '';
+
+            const message = encodeURIComponent(
+                `¡Hola equipo de HELATOPIA (Oruro)! Mucho gusto, les saluda ${customerName}.\n` +
+                `Quisiera coordinar un pedido con los siguientes datos:\n` +
+                `• Pedido / Titular del depósito o pago: ${customerName}\n` +
+                `• Modalidad: ${deliveryType}\n` +
+                `• Ubicación de envío: ${address}\n` +
+                `• Método de pago: ${payment}${qrRequestLine}\n\n` +
+                `¡Muchas gracias!`
+            );
+            window.open(`https://wa.me/${selectedPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendOrderToWhatsApp(targetPhone) {
+            if (cart.length === 0) {
+                showToast('Agrega al menos un producto al carrito antes de enviar');
+                return;
+            }
+
+            const selectedPhone = targetPhone || document.getElementById('cart-whatsapp-number')?.value || '59172731444';
+            const customerName = document.getElementById('cart-customer-name').value.trim();
+            const deliveryType = document.getElementById('cart-delivery-type').value;
+            const address = document.getElementById('cart-delivery-address').value.trim();
+            const payment = document.getElementById('cart-payment-method').value;
+
+            if (!customerName) {
+                showToast('Ingresa el nombre del titular que deposita por QR o Efectivo');
+                document.getElementById('cart-customer-name').focus();
+                return;
+            }
+
+            if (deliveryType === 'Envío a domicilio' && !address) {
+                showToast('Escribe la ubicación/dirección para el envío');
+                document.getElementById('cart-delivery-address').focus();
+                return;
+            }
+
+            let total = 0;
+            const lines = cart.map((item, i) => {
+                total += item.price;
+                return `${i + 1}. ${item.title} (${item.details}) - ${item.price} Bs`;
+            });
+
+            const locationText = deliveryType === 'Recoger en tienda'
+                ? 'Recoger personalmente en tienda (C. Tomás Frías y C. Lizárraga, Oruro)'
+                : address;
+
+            const qrRequestNote = payment === 'Solicitar código QR por WhatsApp'
+                ? '\n• Nota de pago: Por favor envíenme el código QR por este chat para realizar el depósito a nombre del titular indicado.'
+                : '';
+
+            const message = encodeURIComponent(
+                `¡Hola equipo de HELATOPIA (Oruro)! Muy buenas, les saluda ${customerName}.\n` +
+                `Quisiera realizar el siguiente pedido:\n\n` +
+                `${lines.join('\n')}\n\n` +
+                `• Total a pagar: ${total} Bs\n` +
+                `• Titular del depósito / pago (QR o Efectivo): ${customerName}\n` +
+                `• Modalidad de entrega: ${deliveryType}\n` +
+                `• Ubicación de envío: ${locationText}\n` +
+                `• Método de pago: ${payment}${qrRequestNote}\n\n` +
+                `¡Quedo atento a su confirmación, muchas gracias!`
+            );
+
+            window.open(`https://wa.me/${selectedPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlavors();
+            populateSelectors();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
